@@ -244,7 +244,7 @@ namespace GestionEvaluation
     /// Contrôleur principal : reçoit les demandes du professeur (messages 1, 6, 11, 18),
     /// interroge la base de données et répond au professeur (affichages).
     /// </summary>
-    public class SystemeEvaluation
+    public class SystemeEvaluationProjet
     {
         private readonly BaseDeDonnees baseDeDonnees;
         private readonly Professeur professeur;
@@ -255,7 +255,7 @@ namespace GestionEvaluation
         /// </summary>
         private Projet? projetCourant;
 
-        public SystemeEvaluation(BaseDeDonnees baseDeDonnees, Professeur professeur)
+        public SystemeEvaluationProjet(BaseDeDonnees baseDeDonnees, Professeur professeur)
         {
             this.baseDeDonnees = baseDeDonnees;
             this.professeur = professeur;
@@ -407,7 +407,7 @@ namespace GestionEvaluation
             BaseDeDonnees baseDeDonnees = new BaseDeDonnees();
             baseDeDonnees.AjouterProjet(projet);
 
-            SystemeEvaluation systeme = new SystemeEvaluation(baseDeDonnees, professeur);
+            SystemeEvaluationProjet systeme = new SystemeEvaluationProjet(baseDeDonnees, professeur);
 
             // --- Scénario nominal : tout se passe bien ---
             Console.WriteLine("=== Scénario nominal ===");
