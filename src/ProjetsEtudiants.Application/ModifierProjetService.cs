@@ -51,22 +51,25 @@ public class ModifierProjetService
     /// si le statut le permet, met à jour (message 4) et confirme (message 5);
     /// sinon refuse (message 6).
     /// </summary>
-    public ResultatModification ModifierProjet(int idProjet, NouvellesDonnees nouvellesDonnees)
+   public ResultatModification ModifierProjet(int idProjet, NouvellesDonnees nouvellesDonnees)
+{
+    // Refuse les données absentes avant toute interaction avec la base de données
+    ArgumentNullException.ThrowIfNull(nouvellesDonnees);
+
+    // Messages 2 et 3: interroger la base et récupérer le statut
+    StatutProjet statut = _repository.ObtenirStatut(idProjet);
+
+    // Fragment alt: [statut = SOUMIS] ou [statut différent de SOUMIS]
+    if (statut == StatutAutorisantModification)
     {
-        // Messages 2 et 3: interroger la base et récupérer le statut
-        StatutProjet statut = _repository.ObtenirStatut(idProjet);
+        // Message 4: Update Projet
+        _repository.MettreAJour(idProjet, nouvellesDonnees);
 
-        // Fragment alt: [statut = SOUMIS] ou [statut différent de SOUMIS]
-        if (statut == StatutAutorisantModification)
-        {
-            // Message 4: Update Projet
-            _repository.MettreAJour(idProjet, nouvellesDonnees);
-
-            // Message 5: Projet modifié
-            return new ResultatModification(true, "Projet modifié");
-        }
-
-        // Message 6: Modification impossible
-        return new ResultatModification(false, "Modification impossible");
+        // Message 5: Projet modifié
+        return new ResultatModification(true, "Projet modifié");
     }
+
+    // Message 6: Modification impossible
+    return new ResultatModification(false, "Modification impossible");
+}
 }
