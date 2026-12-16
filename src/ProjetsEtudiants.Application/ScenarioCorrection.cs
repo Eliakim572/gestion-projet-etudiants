@@ -37,7 +37,12 @@ namespace ProjetsEtudiants.Application
         /// <summary>Connecte le professeur, puis consulte, note et publie le projet.</summary>
         public void Executer(string courriel, string motDePasse, int idProjet, float note, string commentaire)
         {
-            _connexion.SeConnecter(courriel, motDePasse);              // Msg 1
+            // alt : connexion refusée, le scénario s'arrête
+            if (!_connexion.SeConnecter(courriel, motDePasse))         // Msg 1
+            {
+                Console.WriteLine("Connexion invalide, réessayer");    // Msg 9
+                return;
+            }
             Console.WriteLine("Tu es connecté");                       // Msg 2
 
             _systeme.ConsulterProjet(idProjet);                        // Msg 3-5
