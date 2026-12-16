@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using GestionEvaluation;
 
 namespace ProjetsEtudiants.Application
@@ -45,7 +45,7 @@ namespace ProjetsEtudiants.Application
             }
             Console.WriteLine("Tu es connecté");                       // Msg 2
 
-            _systeme.ConsulterProjet(idProjet);                        // Msg 3-5
+            if (!_systeme.ConsulterProjet(idProjet)) return;                        // Msg 3-5
             var evaluation = _systeme.SoumettreEvaluation(note, commentaire); // Msg 6-7
 
             // La publication a lieu seulement si l'évaluation a été acceptée
